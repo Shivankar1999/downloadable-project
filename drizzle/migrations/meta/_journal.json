@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797488759637,
+      "tag": "0000_rota_workspace",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797488806478,
+      "tag": "0001_validate_swap_assignments",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797488911187,
+      "tag": "0002_secure_profile_email_linking",
+      "breakpoints": true
+    }
+  ]
+}
