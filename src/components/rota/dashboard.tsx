@@ -7,7 +7,7 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/compone
 import { supabase } from '@/integrations/supabase/client';
 import { generateDemo, saveRota, addMember, requestSwap, respondSwap } from '@/lib/rota.functions';
 import { fairness, workload, timeLabel, localDate, previewSwap, type Workspace, type Shift, type Member, type Holiday } from '@/lib/rota';
-export type ViewState = { month?: string; view?: string; person?: string; timezone?: string };
+export type ViewState = { month?: string | undefined; view?: string | undefined; person?: string | undefined; timezone?: string | undefined };
 const countries:Record<string,string>={IN:'India',AE:'United Arab Emirates',GB:'United Kingdom',DE:'Germany',US:'United States'};
 const zones:Record<string,string>={IN:'Asia/Kolkata',AE:'Asia/Dubai',GB:'Europe/London',DE:'Europe/Berlin',US:'America/New_York'};
 const icons=[LayoutDashboard,Users,ArrowLeftRight,ChartNoAxesColumnIncreasing];
