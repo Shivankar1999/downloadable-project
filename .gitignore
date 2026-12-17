@@ -8,9 +8,16 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+.env
+.env.*
+!.env.example
 dist
 dist-ssr
 .output
+.next
+.expo
+web-build
+*.tsbuildinfo
 .vinxi
 .tanstack/**
 .nitro

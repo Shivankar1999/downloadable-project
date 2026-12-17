@@ -1,0 +1,2 @@
+REVOKE UPDATE ON public.profiles FROM authenticated; GRANT UPDATE(name,timezone) ON public.profiles TO authenticated;
+CREATE OR REPLACE FUNCTION public.link_member() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN SELECT id INTO NEW.user_id FROM auth.users WHERE lower(email)=lower(NEW.email); RETURN NEW; END $$;

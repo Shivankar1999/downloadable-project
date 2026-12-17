@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "Rota",
+    "slug": "rota-oncall",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.rota.oncall"
+    },
+    "android": {
+      "package": "com.rota.oncall"
+    }
+  }
+}
