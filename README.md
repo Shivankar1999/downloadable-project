@@ -89,7 +89,7 @@ The rota tests cover month coverage, workload balancing, local-time and holiday 
 
 ## Hosting
 
-The API is deployed at `https://rota-api-fu8c.onrender.com` and the web app at `https://rota-web-two.vercel.app`. Render and Vercel hold the production Supabase/CORS settings. Render's free instance may sleep when idle.
+The API is deployed at `https://rota-api-fu8c.onrender.com` and the web app at `https://rota-web-two.vercel.app`. The API is a service, not a website, so opening its base URL by itself returns `404 Not Found`; this is expected. Check service availability at [`/health`](https://rota-api-fu8c.onrender.com/health). The web and mobile clients call the tRPC endpoint at `/trpc`; protected procedures require a signed-in user, so opening them directly without credentials may return `401 Unauthorized`. Render and Vercel hold the production Supabase/CORS settings. Render's free instance may sleep when idle.
 
 The Expo mobile app uses the same API. The app is linked to the EAS project configured in `apps/mobile/app.json`. The `preview` profile builds an installable Android APK against the hosted API; its EAS preview environment has the Supabase URL and publishable key configured. The latest preview APK is available [here](https://expo.dev/artifacts/eas/RNuSBWmW2FxC2wWnu_0scJkizvuhMDJwf8o219zQ-qg.apk). The `production` profile builds an Android App Bundle (AAB) and points `EXPO_PUBLIC_API_URL` at the hosted API. Before building a production AAB, add `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` to the EAS `production` environment. Do not rely on local `.env` files for cloud builds.
 
