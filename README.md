@@ -31,7 +31,7 @@ The Next.js web app uses `@supabase/ssr` browser/server clients and middleware t
 1. Clone the repository and install workspace dependencies:
 
    ```sh
-   git clone <repository-url>
+   git clone https://github.com/Shivankar1999/downloadable-project.git
    cd downloadable-project
    bun install
    ```
@@ -62,7 +62,7 @@ The Next.js web app uses `@supabase/ssr` browser/server clients and middleware t
    | Web | `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` |
    | Mobile | `EXPO_PUBLIC_API_URL`, `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` |
 
-   For a physical phone, set `EXPO_PUBLIC_API_URL` to the computer's LAN IP and API port, not `localhost`. Configure the local Supabase Auth email settings to allow sign-up; email confirmation may be disabled for local-only development.
+   For a physical phone using Expo Go, set `EXPO_PUBLIC_API_URL` to the computer's LAN IP and API port, not `localhost`. Also use the computer's LAN IP in `EXPO_PUBLIC_SUPABASE_URL` when connecting to a local Supabase instance. Configure local Supabase Auth email settings to allow sign-up; email confirmation may be disabled for local-only development.
 
 4. Run each app in its own terminal from the repository root:
 
@@ -91,9 +91,9 @@ The rota tests cover month coverage, workload balancing, local-time and holiday 
 
 The API is deployed at `https://rota-api-fu8c.onrender.com` and the web app at `https://rota-web-two.vercel.app`. Render and Vercel hold the production Supabase/CORS settings. Render's free instance may sleep when idle.
 
-The Expo mobile app uses the same API. The app is linked to the EAS project configured in `apps/mobile/app.json`. The `preview` profile builds an installable Android APK against the hosted API; its EAS preview environment has the Supabase URL and publishable key configured. The `production` profile builds an Android App Bundle (AAB) and points `EXPO_PUBLIC_API_URL` at the hosted API. Before building a production AAB, add `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` to the EAS `production` environment. Do not rely on local `.env` files for cloud builds.
+The Expo mobile app uses the same API. The app is linked to the EAS project configured in `apps/mobile/app.json`. The `preview` profile builds an installable Android APK against the hosted API; its EAS preview environment has the Supabase URL and publishable key configured. The latest preview APK is available [here](https://expo.dev/artifacts/eas/RNuSBWmW2FxC2wWnu_0scJkizvuhMDJwf8o219zQ-qg.apk). The `production` profile builds an Android App Bundle (AAB) and points `EXPO_PUBLIC_API_URL` at the hosted API. Before building a production AAB, add `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` to the EAS `production` environment. Do not rely on local `.env` files for cloud builds.
 
-To prepare a Play Store release, build with `eas build --platform android --profile production`. A Google Play Console developer account and app listing are required. EAS Submit also needs a Google service-account key assigned to the app. Complete the Play Console store listing and Data safety form, then test on an internal track before promoting the release. Deploy the web app's privacy policy and account-deletion request pages at `/privacy` and `/account-deletion` before publishing.
+To prepare a Play Store release, first add the Supabase URL and publishable key to the EAS `production` environment, then build with `eas build --platform android --profile production`. A Google Play Console developer account and app listing are required. EAS Submit also needs a Google service-account key assigned to the app. Complete the Play Console store listing and Data safety form, then test on an internal track before promoting the release. The deployed privacy policy and account-deletion request pages are [here](https://rota-web-two.vercel.app/privacy) and [here](https://rota-web-two.vercel.app/account-deletion).
 
 ## Confirmation emails
 
