@@ -89,9 +89,11 @@ The rota tests cover month coverage, workload balancing, local-time and holiday 
 
 ## Hosting
 
-The API has a Render Docker deployment definition in `render.yaml` and the web app can be deployed from `apps/web` on Vercel. Set the Supabase and CORS environment variables in the host dashboards; the web app's `NEXT_PUBLIC_API_URL` must point at the deployed API. Deploying requires access to hosting accounts and a configured Supabase project.
+The API is deployed at `https://rota-api-fu8c.onrender.com` and the web app at `https://rota-web-two.vercel.app`. Render and Vercel hold the production Supabase/CORS settings. Render's free instance may sleep when idle.
 
-The mobile app can be built as an Android APK with EAS using the `preview` profile in `apps/mobile/eas.json`. Set the Expo public API URL to the hosted API before building.
+The Expo mobile app uses the same API. The app is linked to the EAS project configured in `apps/mobile/app.json`. The `preview` profile builds an installable Android APK against the hosted API; its EAS preview environment has the Supabase URL and publishable key configured. The `production` profile builds an Android App Bundle (AAB) and points `EXPO_PUBLIC_API_URL` at the hosted API. Before building a production AAB, add `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` to the EAS `production` environment. Do not rely on local `.env` files for cloud builds.
+
+To prepare a Play Store release, build with `eas build --platform android --profile production`. A Google Play Console developer account and app listing are required. EAS Submit also needs a Google service-account key assigned to the app. Complete the Play Console store listing and Data safety form, then test on an internal track before promoting the release. Deploy the web app's privacy policy and account-deletion request pages at `/privacy` and `/account-deletion` before publishing.
 
 ## Confirmation emails
 

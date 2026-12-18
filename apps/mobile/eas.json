@@ -5,12 +5,21 @@
   },
   "build": {
     "preview": {
+      "environment": "preview",
       "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://rota-api-fu8c.onrender.com"
+      },
       "android": {
         "buildType": "apk"
       }
     },
     "production": {
+      "environment": "production",
+      "autoIncrement": true,
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://rota-api-fu8c.onrender.com"
+      },
       "android": {
         "buildType": "app-bundle"
       }

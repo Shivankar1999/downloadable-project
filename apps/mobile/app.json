@@ -3,15 +3,30 @@
     "name": "Rota",
     "slug": "rota-oncall",
     "version": "1.0.0",
+    "description": "Time-zone aware on-call schedules and fair shift swaps.",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
-    "newArchEnabled": true,
+    "icon": "./assets/icon.png",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.rota.oncall"
     },
     "android": {
-      "package": "com.rota.oncall"
-    }
+      "package": "com.rota.oncall",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      }
+    },
+    "plugins": [
+      "expo-status-bar"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "fa5b0c06-b53c-4bb0-aebb-68cfdae66e01"
+      }
+    },
+    "owner": "shu-am"
   }
 }

@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
+  Linking,
   Pressable,
   SafeAreaView,
   ScrollView,
@@ -24,8 +25,18 @@ import { timeLabel } from '@rota/shared';
 const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL;
 const supabaseKey = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 const apiUrl = process.env.EXPO_PUBLIC_API_URL;
+const privacyUrl = 'https://rota-web-two.vercel.app/privacy';
+const accountDeletionUrl = 'https://rota-web-two.vercel.app/account-deletion';
 if (!supabaseUrl || !supabaseKey || !apiUrl) {
   throw new Error('Set EXPO_PUBLIC_SUPABASE_URL, EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY and EXPO_PUBLIC_API_URL.');
+}
+
+async function openLegalPage(url: string) {
+  try {
+    await Linking.openURL(url);
+  } catch (error) {
+    Alert.alert('Could not open page', error instanceof Error ? error.message : 'Please try again.');
+  }
 }
 
 const supabase = createClient(supabaseUrl, supabaseKey, {
@@ -153,6 +164,10 @@ function RotaApp() {
           <Text style={styles.primaryText}>{authPending ? 'Please wait…' : signUp ? 'Create account' : 'Sign in'}</Text>
         </Pressable>
         <Pressable onPress={() => setSignUp(!signUp)}><Text style={styles.linkText}>{signUp ? 'Already registered? Sign in' : 'New here? Create an account'}</Text></Pressable>
+        <View style={styles.legalLinks}>
+          <Pressable onPress={() => openLegalPage(privacyUrl)}><Text style={styles.legalLinkText}>Privacy policy</Text></Pressable>
+          <Pressable onPress={() => openLegalPage(accountDeletionUrl)}><Text style={styles.legalLinkText}>Request account deletion</Text></Pressable>
+        </View>
       </View>
     </SafeAreaView>
   );
@@ -214,6 +229,10 @@ function RotaApp() {
             </View>
           </View>)}
         </View>}
+        <View style={styles.legalLinks}>
+          <Pressable onPress={() => openLegalPage(privacyUrl)}><Text style={styles.legalLinkText}>Privacy policy</Text></Pressable>
+          <Pressable onPress={() => openLegalPage(accountDeletionUrl)}><Text style={styles.legalLinkText}>Request account deletion</Text></Pressable>
+        </View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -261,4 +280,6 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: 9, alignItems: 'center' },
   sectionBlock: { marginTop: 18 },
   empty: { color: '#758078', fontSize: 12, paddingVertical: 18 },
+  legalLinks: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 16, marginTop: 20 },
+  legalLinkText: { color: '#286144', fontSize: 11, fontWeight: '600', paddingVertical: 6 },
 });
